@@ -1,0 +1,1334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Seven Seasons Car Hire</title>
+
+  <!-- Flatpickr CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+
+  <style>
+  /* ===== PASTE ALL YOUR CSS BELOW THIS LINE ===== */
+/* ========================================
+   SEVEN SEASONS – CLEAN PREMIUM SYSTEM
+======================================== */
+
+:root {
+  --bg: #ffffff;
+  --tone-a: #f4f5f7;
+  --tone-b: #f8f9fb;
+  --card: #ffffff;
+  --ink: #0b0b0c;
+  --muted: #6b7280;
+  --line: #e5e7eb;
+  --accent: #000000;
+  --shadow: 0 25px 70px rgba(0, 0, 0, 0.12);
+  --radius: 22px;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+
+body {
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.5;
+}
+
+/* Remove default blue link styling globally */
+a { color: inherit; text-decoration: none; }
+
+.container {
+  width: min(1180px, calc(100% - 40px));
+  margin-inline: auto;
+}
+
+/* ========================================
+   HEADER
+======================================== */
+
+.ribbon {
+  background: #fff;
+  border-bottom: 1px solid var(--line);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.ribbon-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 0;
+}
+
+.brand-logo {
+  height: 46px;
+  filter: grayscale(100%);
+}
+
+.nav {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+
+.nav a {
+  font-weight: 600;
+  padding: 10px 16px;
+  border-radius: 14px;
+  transition: 0.25s ease;
+}
+
+.nav a:hover { background: rgba(0,0,0,0.05); }
+
+/* ========================================
+   HERO
+======================================== */
+
+.hero-wrap {
+  background: linear-gradient(180deg, #f4f5f7 0%, #ffffff 100%);
+  padding: 90px 0 110px;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  align-items: center;
+  gap: 70px;
+}
+
+.about-block { text-align: left; }
+
+.kicker {
+  font-size: 12px;
+  letter-spacing: 1.5px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.title {
+  font-size: clamp(36px, 4vw, 56px);
+  line-height: 1.05;
+  margin: 16px 0;
+}
+
+.lead {
+  max-width: 520px;
+  font-size: 17px;
+  color: var(--muted);
+  margin-bottom: 32px;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+/* ========================================
+   BUTTONS
+======================================== */
+
+.btn {
+  display: inline-block;
+  padding: 13px 22px;
+  border-radius: 16px;
+  font-weight: 700;
+  border: 1px solid #000;
+  background: #fff;
+  color: #000;
+  transition: 0.3s ease;
+  cursor: pointer;
+}
+
+.btn:hover {
+  background: #000;
+  color: #fff;
+  transform: translateY(-3px);
+}
+
+.btn-outline {
+  background: transparent;
+  color: #000;
+  border: 1px solid #000;
+}
+
+.btn-outline:hover {
+  background: #000;
+  color: #fff;
+}
+
+.btn-black {
+  background: #000;
+  color: #fff;
+  border: 1px solid #000;
+}
+
+.btn-black:hover { background: #111; }
+
+/* ========================================
+   HERO IMAGE SYSTEM
+   (Improvements 1 & 3 included)
+======================================== */
+
+.hero-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.hero-frame {
+  width: 100%;
+  max-width: 900px;
+  aspect-ratio: 16 / 10;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: #000;
+  position: relative;
+  box-shadow: var(--shadow);
+  touch-action: pan-y;
+}
+
+/* Improvement 3 */
+.hero-frame img { display: block; }
+
+.hero-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  opacity: 0;
+  transition: opacity 0.9s ease-in-out;
+  /* Improvement 1 */
+  will-change: opacity;
+}
+
+.hero-img.active { opacity: 1; }
+
+.hero-caption {
+  margin-top: 18px;
+  font-size: 14px;
+  color: var(--muted);
+  font-weight: 600;
+  text-align: center;
+}
+
+/* ========================================
+   FLEET
+======================================== */
+
+.fleet-section {
+  background: var(--tone-b);
+  padding: 80px 0;
+}
+
+.section-head { text-align: center; }
+
+.section-title { font-size: 32px; margin: 0; }
+
+.section-subtitle {
+  margin-top: 10px;
+  color: var(--muted);
+}
+
+.fleet-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+  margin-top: 50px;
+}
+
+.car-card {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: var(--shadow);
+  transition: 0.3s ease;
+  /* Improvement 2 */
+  cursor: pointer;
+}
+
+.car-card:hover { transform: translateY(-8px); }
+
+.car-img img {
+  width: 100%;
+  height: 240px;
+  object-fit: contain;
+  object-position: center;
+  image-rendering: auto;
+}
+
+.car-name {
+  text-align: center;
+  font-weight: 900;
+  margin-top: 16px;
+}
+
+/* ========================================
+   BOOKING
+======================================== */
+
+.booking-section { padding: 90px 0; }
+
+.booking-card {
+  max-width: 900px;
+  margin: auto;
+  padding: 32px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  background: #fff;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.field span {
+  font-size: 12px;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.field-wide { margin-top: 16px; }
+
+input, select, textarea {
+  padding: 14px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  font: inherit;
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: #000;
+  box-shadow: 0 0 0 2px rgba(0,0,0,0.08);
+}
+
+.form-actions {
+  margin-top: 28px;
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.terms-note {
+  max-width: 900px;
+  margin: 18px auto 0;
+  color: var(--muted);
+}
+
+.terms-title { font-weight: 900; color: var(--ink); margin-bottom: 6px; }
+.terms-text { margin: 0; }
+
+/* ========================================
+   CAR MODAL
+======================================== */
+
+.car-modal {
+  position: fixed;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(0,0,0,0.55);
+  z-index: 9999;
+}
+
+.car-modal.is-open { display: flex; }
+
+.modal-inner {
+  width: min(1080px, 100%);
+  background: #fff;
+  border-radius: 24px;
+  padding: 28px;
+  position: relative;
+  box-shadow: 0 35px 120px rgba(0,0,0,0.35);
+}
+
+.modal-close {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: #fff;
+  font-size: 26px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.modal-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 0.9fr;
+  gap: 26px;
+  align-items: start;
+}
+
+.modal-main-img {
+  width: 100%;
+  height: 420px;
+  object-fit: contain;
+  object-position: center;
+  background: #000;
+  border-radius: 18px;
+  display: block;
+}
+
+.thumbnail-row {
+  display: flex;
+  gap: 12px;
+  margin-top: 12px;
+  overflow-x: auto;
+  padding-bottom: 6px;
+}
+
+.thumbnail-row img {
+  width: 110px;
+  height: 70px;
+  border-radius: 14px;
+  border: 2px solid transparent;
+  background: #000;
+  object-fit: contain;
+  cursor: pointer;
+  flex: 0 0 auto;
+}
+
+.thumbnail-row img.is-active { border-color: #000; }
+
+.modal-details h2 { margin: 4px 0 12px; }
+.modal-details p { margin: 10px 0; }
+.modal-book { margin-top: 16px; width: 100%; }
+
+/* ================================
+   FOOTER SOCIAL ICONS
+================================ */
+
+.footer-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.footer-social {
+  display: flex;
+  gap: 25px;
+}
+
+.social-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  background: #111;
+  transition: 0.3s ease;
+}
+
+.social-link:hover {
+  transform: translateY(-4px);
+  background: #fff;
+}
+
+.social-icon {
+  width: 22px;
+  height: 22px;
+  fill: #fff;
+  transition: 0.3s ease;
+}
+
+.social-link:hover .social-icon {
+  fill: #000;
+}
+
+.footer-copy {
+  margin: 0;
+  font-weight: 500;
+}
+
+/* ========================================
+   RESPONSIVE
+======================================== */
+
+@media (max-width: 1024px) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+    text-align: center;
+    gap: 50px;
+  }
+  .about-block { text-align: center; }
+  .hero-actions { justify-content: center; }
+  .fleet-grid { grid-template-columns: repeat(2, 1fr); }
+  .modal-grid { grid-template-columns: 1fr; }
+  .modal-main-img { height: 320px; }
+}
+
+@media (max-width: 600px) {
+  .hero-wrap { padding: 70px 0 90px; }
+  .title { font-size: 32px; }
+  .fleet-grid { grid-template-columns: 1fr; }
+  .form-grid { grid-template-columns: 1fr; }
+}
+
+
+  /* ===== STOP PASTING CSS ABOVE THIS LINE ===== */
+  </style>
+
+</head>
+
+<body>
+
+  <!-- ===== PASTE ALL YOUR HTML BELOW THIS LINE ===== -->
+
+<!-- ================= HEADER ================= -->
+<header class="ribbon" id="top">
+  <div class="container ribbon-inner">
+    <a class="brand" href="#top">
+      <img
+        class="brand-logo"
+        src="https://i.postimg.cc/J792kyvs/image-(54).png"
+        alt="Seven Seasons logo"
+      />
+    </a>
+
+    <nav class="nav">
+      <a href="#about">About</a>
+      <a href="#fleet">Fleet</a>
+      <a class="nav-book" href="#booking">Book Now</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- ================= HERO ================= -->
+  <section class="hero-wrap" id="about">
+    <div class="container hero-grid">
+      <div class="about-block">
+        <p class="kicker">UNITED KINGDOM • PERFORMANCE HIRE</p>
+        <h1 class="title">Seven Seasons Car Hire</h1>
+        <p class="lead">
+          A curated collection of prestige performance vehicles.
+          Every hire is designed to feel exclusive, effortless and uncompromising.
+        </p>
+
+        <div class="hero-actions">
+          <a class="btn" href="#fleet">View Our Fleet</a>
+          <a class="btn btn-outline" href="#booking">Request a Booking</a>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <div class="hero-frame">
+          <img class="hero-img active" src="https://i.postimg.cc/JsvvyhDP/M4thumbnail-image6.jpg" alt="BMW M4" />
+          <img class="hero-img" src="https://i.postimg.cc/9DrsF9MY/WRRthumbnail-image3.jpg" alt="Range Rover Sport" />
+          <img class="hero-img" src="https://i.postimg.cc/LJnG6PX7/BS3thumbnail-image4.jpg" alt="Audi RS3" />
+          <img class="hero-img" src="https://i.postimg.cc/K1RCvTzK/SQ3thumbnail-image5.jpg" alt="Audi RSQ3" />
+          <img class="hero-img" src="https://i.postimg.cc/VJd2Lt6g/340Ithumbnail-image7.jpg" alt="BMW M340i" />
+          <img class="hero-img" src="https://i.postimg.cc/nXCNcmzk/TTthumbnail-image8.jpg" alt="Audi TTS" />
+        </div>
+        <p class="hero-caption">A curated rotation of our fleet.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FLEET ================= -->
+  <section class="fleet-section" id="fleet">
+    <div class="container">
+      <header class="section-head">
+        <h2 class="section-title">Our Fleet</h2>
+        <p class="section-subtitle">Tap a vehicle to view details, gallery and pricing</p>
+      </header>
+
+      <div class="fleet-grid">
+        <article class="car-card" data-car="golf-r-white">
+          <div class="car-img">
+            <img src="https://i.postimg.cc/75fjYz6R/BVWthumbnail-image0.jpg" alt="Volkswagen Golf R White">
+          </div>
+          <h3 class="car-name">Volkswagen Golf R (White)</h3>
+        </article>
+
+        <article class="car-card" data-car="golf-r-blue">
+          <div class="car-img">
+            <img src="https://via.placeholder.com/1600x900?text=Golf+R+Blue+(placeholder)" alt="Volkswagen Golf R Blue">
+          </div>
+          <h3 class="car-name">Volkswagen Golf R (Blue)</h3>
+        </article>
+
+        <article class="car-card" data-car="golf-r-black">
+          <div class="car-img">
+            <img src="https://via.placeholder.com/1600x900?text=Golf+R+Black+(placeholder)" alt="Volkswagen Golf R Black">
+          </div>
+          <h3 class="car-name">Volkswagen Golf R (Black)</h3>
+        </article>
+
+        <article class="car-card" data-car="range-rover-sport">
+          <div class="car-img">
+            <img src="https://i.postimg.cc/9DrsF9MY/WRRthumbnail-image3.jpg" alt="Range Rover Sport">
+          </div>
+          <h3 class="car-name">Range Rover Sport</h3>
+        </article>
+
+        <article class="car-card" data-car="audi-rs3">
+          <div class="car-img">
+            <img src="https://i.postimg.cc/LJnG6PX7/BS3thumbnail-image4.jpg" alt="Audi RS3">
+          </div>
+          <h3 class="car-name">Audi RS3</h3>
+        </article>
+
+        <article class="car-card" data-car="audi-rsq3">
+          <div class="car-img">
+            <img src="https://i.postimg.cc/K1RCvTzK/SQ3thumbnail-image5.jpg" alt="Audi RSQ3">
+          </div>
+          <h3 class="car-name">Audi RSQ3</h3>
+        </article>
+
+        <article class="car-card" data-car="bmw-m4">
+          <div class="car-img">
+            <img src="https://i.postimg.cc/JsvvyhDP/M4thumbnail-image6.jpg" alt="BMW M4">
+          </div>
+          <h3 class="car-name">BMW M4</h3>
+        </article>
+
+        <article class="car-card" data-car="bmw-m340i">
+          <div class="car-img">
+            <img src="https://i.postimg.cc/VJd2Lt6g/340Ithumbnail-image7.jpg" alt="BMW M340i">
+          </div>
+          <h3 class="car-name">BMW M340i</h3>
+        </article>
+
+        <article class="car-card" data-car="audi-tts">
+          <div class="car-img">
+            <img src="https://i.postimg.cc/nXCNcmzk/TTthumbnail-image8.jpg" alt="Audi TTS">
+          </div>
+          <h3 class="car-name">Audi TTS</h3>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= BOOKING ================= -->
+  <section class="booking-section" id="booking">
+    <div class="container">
+      <header class="section-head">
+        <h2 class="section-title">Request a Booking</h2>
+        <p class="section-subtitle">
+          Check availability in real-time and submit your booking request.
+        </p>
+      </header>
+
+      <div class="booking-card">
+        <form id="bookingForm" class="booking-form">
+          <div class="form-grid">
+            <label class="field">
+              <span>Full name</span>
+              <input type="text" name="fullname" required>
+            </label>
+
+            <label class="field">
+              <span>Email</span>
+              <input type="email" name="email" required>
+            </label>
+
+            <label class="field">
+              <span>Phone</span>
+              <input type="tel" name="phone" required>
+            </label>
+
+            <label class="field">
+              <span>Vehicle</span>
+              <select id="vehicle" name="vehicle" required>
+                <option value="" disabled selected>Select vehicle</option>
+                <option>Volkswagen Golf R (White)</option>
+                <option>Volkswagen Golf R (Blue)</option>
+                <option>Volkswagen Golf R (Black)</option>
+                <option>Range Rover Sport</option>
+                <option>Audi RS3</option>
+                <option>Audi RSQ3</option>
+                <option>BMW M4</option>
+                <option>BMW M340i</option>
+                <option>Audi TTS</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span>Start date</span>
+              <input type="text" id="start_date" name="start_date" placeholder="Select start date" required>
+            </label>
+
+            <label class="field">
+              <span>End date</span>
+              <input type="text" id="end_date" name="end_date" placeholder="Select end date" required>
+            </label>
+          </div>
+
+          <label class="field field-wide">
+            <span>Additional comments</span>
+            <textarea name="comments" rows="4"></textarea>
+          </label>
+
+          <label class="field field-wide">
+            <span>Driving licence upload</span>
+            <input type="file" name="licence" accept="image/*,.pdf" required>
+          </label>
+
+          <div class="form-actions">
+            <button class="btn btn-black" type="submit">Submit Booking Request</button>
+            <a class="btn btn-outline" href="#fleet">Back to Fleet</a>
+          </div>
+        </form>
+      </div>
+
+      <div class="terms-note">
+        <p class="terms-title">Booking Fee</p>
+        <p class="terms-text">
+          A £50 booking fee is required once approved. This secures your vehicle and is deducted from your final hire.
+        </p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ================= CAR DETAIL MODAL ================= -->
+<div class="car-modal" id="carModal" aria-hidden="true">
+  <div class="modal-inner" role="dialog" aria-modal="true" aria-label="Vehicle details">
+    <button class="modal-close" id="closeModal" aria-label="Close">×</button>
+
+    <div class="modal-grid">
+      <div class="modal-gallery">
+        <img id="mainCarImage" class="modal-main-img" alt="Selected vehicle image" />
+        <div id="thumbnailContainer" class="thumbnail-row"></div>
+      </div>
+
+      <div class="modal-details">
+        <h2 id="carName"></h2>
+        <p><strong>Top Speed:</strong> <span id="carSpeed"></span></p>
+        <p><strong>Colour:</strong> <span id="carColour"></span></p>
+        <p><strong>Price Per Day:</strong> £<span id="carPrice"></span></p>
+
+        <button class="btn btn-black modal-book" id="modalBookBtn" type="button">
+          Book This Vehicle
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="container footer-inner">
+
+    <div class="footer-social">
+
+      <!-- Instagram -->
+      <a href="https://www.instagram.com/sevenseasonhire?igsh=MWwxMWZzdTg4Nmk3ag=="
+         target="_blank"
+         rel="noopener noreferrer"
+         aria-label="Instagram"
+         class="social-link">
+
+        <svg viewBox="0 0 24 24" class="social-icon">
+          <path d="M7 2C4.24 2 2 4.24 2 7v10c0 2.76 2.24 5 5 5h10c2.76 0 5-2.24 5-5V7c0-2.76-2.24-5-5-5H7zm0 2h10c1.65 0 3 1.35 3 3v10c0 1.65-1.35 3-3 3H7c-1.65 0-3-1.35-3-3V7c0-1.65 1.35-3 3-3zm5 3.5A5.5 5.5 0 1 0 17.5 13 5.51 5.51 0 0 0 12 7.5zm0 2A3.5 3.5 0 1 1 8.5 13 3.5 3.5 0 0 1 12 9.5zm4.75-3a1.25 1.25 0 1 0 1.25 1.25A1.25 1.25 0 0 0 16.75 6.5z"/>
+        </svg>
+
+      </a>
+
+      <!-- TikTok -->
+      <a href="https://www.tiktok.com/@sevenseasonhire?is_from_webapp=1&sender_device=pc"
+         target="_blank"
+         rel="noopener noreferrer"
+         aria-label="TikTok"
+         class="social-link">
+
+        <svg viewBox="0 0 24 24" class="social-icon">
+          <path d="M16.5 2c.28 1.55 1.5 2.77 3.05 3.05V8.2c-1.28-.04-2.5-.44-3.55-1.13v6.09A5.16 5.16 0 1 1 10.84 8v3.16a2.16 2.16 0 1 0 1.16 1.92V2h4.5z"/>
+        </svg>
+
+      </a>
+
+    </div>
+
+    <p class="footer-copy">
+      © <span id="year"></span> Seven Seasons Car Hire
+    </p>
+
+  </div>
+</footer>
+
+  <!-- ===== STOP PASTING HTML ABOVE THIS LINE ===== -->
+
+
+  <!-- Flatpickr JS -->
+  <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+
+  <script>
+  /* ===== PASTE ALL YOUR JS BELOW THIS LINE ===== */
+
+/************************************************
+ * SEVEN SEASONS – COMPLETE SYSTEM
+ * Booking + Availability + Pricing + Scarcity
+ * + Premium Hero Slider (Swipe/Drag)
+ * + Fleet Car Detail Modal (Gallery + Book button)
+ ************************************************/
+
+const BOOKING_API_URL =
+  "https://script.google.com/macros/s/AKfycbzL0Y7vIdvB-f7EjUtPz6Iti1jSp0L52B9uUikRuGWWTSep3IxcCFjtoG60FJYuNikx/exec";
+
+/* ================================
+   VEHICLE DAILY PRICES
+   (must match dropdown text exactly)
+================================ */
+const VEHICLE_PRICES = {
+  "Volkswagen Golf R (White)": 250,
+  "Volkswagen Golf R (Blue)": 250,
+  "Volkswagen Golf R (Black)": 250,
+  "Range Rover Sport": 275,
+  "Audi RS3": 350,
+  "Audi RSQ3": 350,
+  "BMW M4": 450,
+  "BMW M340i": 325,
+  "Audi TTS": 250
+};
+
+/* ================================
+   CAR DETAILS FOR MODAL
+================================ */
+const CAR_DATA = {
+  "golf-r-white": {
+    vehicleName: "Volkswagen Golf R (White)",
+    displayName: "Volkswagen Golf R",
+    colour: "White",
+    speed: "155 mph",
+    price: 250,
+    images: [
+      "https://i.postimg.cc/75fjYz6R/BVWthumbnail-image0.jpg",
+      "https://via.placeholder.com/1600x900?text=Golf+R+White+Image+2",
+      "https://via.placeholder.com/1600x900?text=Golf+R+White+Image+3"
+    ]
+  },
+  "golf-r-blue": {
+    vehicleName: "Volkswagen Golf R (Blue)",
+    displayName: "Volkswagen Golf R",
+    colour: "Blue",
+    speed: "155 mph",
+    price: 250,
+    images: [
+      "https://via.placeholder.com/1600x900?text=Golf+R+Blue+Image+1",
+      "https://via.placeholder.com/1600x900?text=Golf+R+Blue+Image+2",
+      "https://via.placeholder.com/1600x900?text=Golf+R+Blue+Image+3"
+    ]
+  },
+  "golf-r-black": {
+    vehicleName: "Volkswagen Golf R (Black)",
+    displayName: "Volkswagen Golf R",
+    colour: "Black",
+    speed: "155 mph",
+    price: 250,
+    images: [
+      "https://via.placeholder.com/1600x900?text=Golf+R+Black+Image+1",
+      "https://via.placeholder.com/1600x900?text=Golf+R+Black+Image+2",
+      "https://via.placeholder.com/1600x900?text=Golf+R+Black+Image+3"
+    ]
+  },
+  "range-rover-sport": {
+    vehicleName: "Range Rover Sport",
+    displayName: "Range Rover Sport",
+    colour: "White",
+    speed: "155 mph",
+    price: 275,
+    images: [
+      "https://i.postimg.cc/9DrsF9MY/WRRthumbnail-image3.jpg",
+      "https://via.placeholder.com/1600x900?text=Range+Rover+Sport+Image+2",
+      "https://via.placeholder.com/1600x900?text=Range+Rover+Sport+Image+3"
+    ]
+  },
+  "audi-rs3": {
+    vehicleName: "Audi RS3",
+    displayName: "Audi RS3",
+    colour: "Black",
+    speed: "174 mph",
+    price: 350,
+    images: [
+      "https://i.postimg.cc/LJnG6PX7/BS3thumbnail-image4.jpg",
+      "https://via.placeholder.com/1600x900?text=Audi+RS3+Image+2",
+      "https://via.placeholder.com/1600x900?text=Audi+RS3+Image+3"
+    ]
+  },
+  "audi-rsq3": {
+    vehicleName: "Audi RSQ3",
+    displayName: "Audi RSQ3",
+    colour: "Grey",
+    speed: "155 mph",
+    price: 350,
+    images: [
+      "https://i.postimg.cc/K1RCvTzK/SQ3thumbnail-image5.jpg",
+      "https://via.placeholder.com/1600x900?text=Audi+RSQ3+Image+2",
+      "https://via.placeholder.com/1600x900?text=Audi+RSQ3+Image+3"
+    ]
+  },
+  "bmw-m4": {
+    vehicleName: "BMW M4",
+    displayName: "BMW M4",
+    colour: "Grey",
+    speed: "180 mph",
+    price: 450,
+    images: [
+      "https://i.postimg.cc/JsvvyhDP/M4thumbnail-image6.jpg",
+      "https://via.placeholder.com/1600x900?text=BMW+M4+Image+2",
+      "https://via.placeholder.com/1600x900?text=BMW+M4+Image+3"
+    ]
+  },
+  "bmw-m340i": {
+    vehicleName: "BMW M340i",
+    displayName: "BMW M340i",
+    colour: "Grey",
+    speed: "155 mph",
+    price: 325,
+    images: [
+      "https://i.postimg.cc/VJd2Lt6g/340Ithumbnail-image7.jpg",
+      "https://via.placeholder.com/1600x900?text=BMW+M340i+Image+2",
+      "https://via.placeholder.com/1600x900?text=BMW+M340i+Image+3"
+    ]
+  },
+  "audi-tts": {
+    vehicleName: "Audi TTS",
+    displayName: "Audi TTS",
+    colour: "Black",
+    speed: "155 mph",
+    price: 250,
+    images: [
+      "https://i.postimg.cc/nXCNcmzk/TTthumbnail-image8.jpg",
+      "https://via.placeholder.com/1600x900?text=Audi+TTS+Image+2",
+      "https://via.placeholder.com/1600x900?text=Audi+TTS+Image+3"
+    ]
+  }
+};
+
+/* ================================
+   HELPERS
+================================ */
+const $ = (s, r = document) => r.querySelector(s);
+
+function fileToBase64(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(reader.result.split("base64,")[1]);
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
+  });
+}
+
+function showStatus(type, title, message) {
+  let box = $("#bookingStatusBox");
+  if (!box) {
+    const wrap = document.createElement("div");
+    wrap.id = "bookingStatusWrap";
+    wrap.style.marginTop = "15px";
+
+    box = document.createElement("div");
+    box.id = "bookingStatusBox";
+    box.style.padding = "14px";
+    box.style.borderRadius = "14px";
+    box.style.textAlign = "center";
+
+    wrap.appendChild(box);
+    $("#bookingForm").appendChild(wrap);
+  }
+
+  if (type === "error") {
+    box.style.background = "rgba(200,0,0,0.08)";
+    box.style.border = "1px solid rgba(200,0,0,0.4)";
+  } else {
+    box.style.background = "rgba(0,0,0,0.05)";
+    box.style.border = "1px solid rgba(0,0,0,0.2)";
+  }
+
+  box.innerHTML = `<strong>${title}</strong><br>${message}`;
+}
+
+function hideStatus() {
+  const box = $("#bookingStatusWrap");
+  if (box) box.remove();
+}
+
+/* ================================
+   AVAILABILITY SYSTEM
+================================ */
+let bookedRanges = [];
+let startPicker;
+let endPicker;
+
+async function fetchAvailability(vehicle) {
+  const res = await fetch(
+    `${BOOKING_API_URL}?action=availability&vehicle=${encodeURIComponent(vehicle)}`
+  );
+  return await res.json();
+}
+
+function isOverlapping(start, end) {
+  const s = new Date(start);
+  const e = new Date(end);
+
+  return bookedRanges.some((r) => {
+    const rs = new Date(r.start);
+    const re = new Date(r.end);
+    return s <= re && e >= rs;
+  });
+}
+
+function showScarcity() {
+  const now = new Date();
+  const thirtyDays = new Date();
+  thirtyDays.setDate(now.getDate() + 30);
+
+  const upcoming = bookedRanges.filter((r) => {
+    const start = new Date(r.start);
+    return start >= now && start <= thirtyDays;
+  });
+
+  let banner = $("#scarcityBanner");
+  if (!banner) {
+    banner = document.createElement("div");
+    banner.id = "scarcityBanner";
+    banner.style.marginBottom = "12px";
+    banner.style.padding = "10px";
+    banner.style.textAlign = "center";
+    banner.style.borderRadius = "12px";
+    banner.style.fontWeight = "700";
+    $("#bookingForm").prepend(banner);
+  }
+
+  if (upcoming.length >= 1) {
+    banner.style.background = "rgba(255,165,0,0.15)";
+    banner.style.border = "1px solid orange";
+    banner.innerHTML = "⚠️ Limited availability this month.";
+  } else {
+    banner.innerHTML = "";
+  }
+}
+
+function updatePriceDisplay() {
+  const vehicle = $("#vehicle").value;
+  const start = $("#start_date").value;
+  const end = $("#end_date").value;
+
+  if (!vehicle || !start || !end) return;
+
+  const pricePerDay = VEHICLE_PRICES[vehicle];
+  if (!pricePerDay) return;
+
+  const startDate = new Date(start);
+  const endDate = new Date(end);
+
+  const days =
+    Math.ceil((endDate - startDate) / (1000 * 60 * 60 * 24)) + 1;
+  if (days <= 0) return;
+
+  const total = days * pricePerDay;
+
+  let display = $("#priceDisplay");
+  if (!display) {
+    display = document.createElement("div");
+    display.id = "priceDisplay";
+    display.style.marginTop = "15px";
+    display.style.fontWeight = "900";
+    display.style.fontSize = "20px";
+    display.style.textAlign = "center";
+    $("#bookingForm").appendChild(display);
+  }
+
+  display.innerHTML = `
+    ${days} day hire × £${pricePerDay}
+    <div style="font-size:28px;margin-top:6px;">£${total}</div>
+  `;
+}
+
+async function initCalendar(vehicle) {
+  if (typeof flatpickr === "undefined") {
+    showStatus("error", "Flatpickr missing", "Add Flatpickr in CodePen Settings → JS.");
+    return;
+  }
+
+  showStatus("info", "Checking availability", "Loading booked dates...");
+
+  bookedRanges = await fetchAvailability(vehicle);
+  showScarcity();
+
+  const disabled = bookedRanges.map((r) => ({ from: r.start, to: r.end }));
+
+  if (startPicker) startPicker.destroy();
+  if (endPicker) endPicker.destroy();
+
+  startPicker = flatpickr("#start_date", {
+    minDate: "today",
+    disable: disabled,
+    onChange: updatePriceDisplay
+  });
+
+  endPicker = flatpickr("#end_date", {
+    minDate: "today",
+    disable: disabled,
+    onChange: function (sel) {
+      if (!startPicker.selectedDates.length) {
+        showStatus("error", "Select start date", "Please choose a start date first.");
+        endPicker.clear();
+        return;
+      }
+
+      const start = startPicker.selectedDates[0];
+      const end = sel[0];
+      if (!end) return;
+
+      if (
+        isOverlapping(
+          start.toISOString().split("T")[0],
+          end.toISOString().split("T")[0]
+        )
+      ) {
+        showStatus("error", "Unavailable", "These dates are unavailable to hire.");
+        startPicker.clear();
+        endPicker.clear();
+      }
+
+      updatePriceDisplay();
+    }
+  });
+
+  hideStatus();
+}
+
+/* ================================
+   BOOKING SUBMISSION
+================================ */
+function initBookingSubmit() {
+  const form = $("#bookingForm");
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    hideStatus();
+
+    const vehicle = form.vehicle.value;
+    const start = form.start_date.value;
+    const end = form.end_date.value;
+
+    if (!vehicle || !start || !end) {
+      showStatus("error", "Missing details", "Please complete all booking details.");
+      return;
+    }
+
+    if (isOverlapping(start, end)) {
+      showStatus("error", "Unavailable", "Those dates are already booked.");
+      return;
+    }
+
+    const file = form.licence.files[0];
+    if (!file) {
+      showStatus("error", "Licence required", "Please upload your driving licence.");
+      return;
+    }
+
+    showStatus("info", "Submitting", "Please wait...");
+    const base64 = await fileToBase64(file);
+
+    const fd = new FormData(form);
+    fd.append("licence_base64", base64);
+    fd.append("licence_filename", file.name);
+    fd.append("licence_mime", file.type);
+
+    const res = await fetch(BOOKING_API_URL, {
+      method: "POST",
+      body: fd
+    });
+
+    const result = await res.json();
+
+    if (result.success) {
+      showStatus("success", "Request sent", "Your booking has been submitted for approval.");
+      form.reset();
+    } else {
+      showStatus("error", "Error", "Something went wrong. Please try again.");
+    }
+  });
+
+  form.vehicle.addEventListener("change", function () {
+    if (this.value) initCalendar(this.value);
+  });
+}
+
+/* ================================
+   PREMIUM HERO SLIDER (Swipe + Drag)
+================================ */
+function initHeroSlider() {
+  const slides = document.querySelectorAll(".hero-img");
+  if (!slides.length) return;
+
+  const frame = document.querySelector(".hero-frame");
+  if (!frame) return;
+
+  let current = 0;
+  let startX = 0;
+  let autoSlide;
+
+  function showSlide(index) {
+    slides.forEach((s) => s.classList.remove("active"));
+    slides[index].classList.add("active");
+  }
+
+  function nextSlide() {
+    current = (current + 1) % slides.length;
+    showSlide(current);
+  }
+
+  function prevSlide() {
+    current = (current - 1 + slides.length) % slides.length;
+    showSlide(current);
+  }
+
+  function startAuto() {
+    autoSlide = setInterval(nextSlide, 4500);
+  }
+
+  function stopAuto() {
+    clearInterval(autoSlide);
+  }
+
+  frame.addEventListener("touchstart", (e) => {
+    stopAuto();
+    startX = e.touches[0].clientX;
+  });
+
+  frame.addEventListener("touchend", (e) => {
+    const endX = e.changedTouches[0].clientX;
+    const distance = startX - endX;
+
+    if (Math.abs(distance) > 50) {
+      distance > 0 ? nextSlide() : prevSlide();
+    }
+    startAuto();
+  });
+
+  frame.addEventListener("mousedown", (e) => {
+    stopAuto();
+    startX = e.clientX;
+  });
+
+  frame.addEventListener("mouseup", (e) => {
+    const endX = e.clientX;
+    const distance = startX - endX;
+
+    if (Math.abs(distance) > 50) {
+      distance > 0 ? nextSlide() : prevSlide();
+    }
+    startAuto();
+  });
+
+  showSlide(current);
+  startAuto();
+}
+
+/* ================================
+   FLEET MODAL + GALLERY
+================================ */
+function initCarModal() {
+  const modal = $("#carModal");
+  const closeBtn = $("#closeModal");
+  const mainImg = $("#mainCarImage");
+  const thumbs = $("#thumbnailContainer");
+  const bookBtn = $("#modalBookBtn");
+
+  let selectedVehicleName = "";
+
+  function openModal(carKey) {
+    const car = CAR_DATA[carKey];
+    if (!car) return;
+
+    $("#carName").textContent = car.displayName;
+    $("#carSpeed").textContent = car.speed;
+    $("#carColour").textContent = car.colour;
+    $("#carPrice").textContent = car.price;
+
+    selectedVehicleName = car.vehicleName;
+
+    mainImg.src = car.images[0];
+    thumbs.innerHTML = "";
+
+    car.images.forEach((src, idx) => {
+      const img = document.createElement("img");
+      img.src = src;
+      if (idx === 0) img.classList.add("is-active");
+
+      img.addEventListener("click", () => {
+        mainImg.src = src;
+        thumbs.querySelectorAll("img").forEach((t) => t.classList.remove("is-active"));
+        img.classList.add("is-active");
+      });
+
+      thumbs.appendChild(img);
+    });
+
+    modal.classList.add("is-open");
+    modal.setAttribute("aria-hidden", "false");
+  }
+
+  function closeModal() {
+    modal.classList.remove("is-open");
+    modal.setAttribute("aria-hidden", "true");
+  }
+
+  document.querySelectorAll(".car-card").forEach((card) => {
+    card.addEventListener("click", () => openModal(card.dataset.car));
+  });
+
+  closeBtn.addEventListener("click", closeModal);
+  modal.addEventListener("click", (e) => {
+    if (e.target === modal) closeModal();
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") closeModal();
+  });
+
+  bookBtn.addEventListener("click", () => {
+    const vehicleSelect = $("#vehicle");
+    if (vehicleSelect && selectedVehicleName) {
+      vehicleSelect.value = selectedVehicleName;
+      initCalendar(selectedVehicleName);
+      document.getElementById("booking").scrollIntoView({ behavior: "smooth" });
+    }
+    closeModal();
+  });
+}
+
+/* ================================
+   INIT
+================================ */
+document.addEventListener("DOMContentLoaded", () => {
+  $("#year").textContent = new Date().getFullYear();
+
+  initBookingSubmit();
+  initHeroSlider();
+  initCarModal();
+});
+
+  /* ===== STOP PASTING JS ABOVE THIS LINE ===== */
+  </script>
+
+</body>
+</html>
